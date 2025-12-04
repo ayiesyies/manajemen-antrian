@@ -1,0 +1,81 @@
+# MANAJEMEN ANTRIAN
+# =======================================
+
+antrian = []
+nomor_antrian = 1
+
+def tambah_antrian():
+    global nomor_antrian 
+
+    nama = input("Masukkan nama yang ingin ditambahkan ke antrian: ")
+
+    # Tambahkan data antrian berupa tuple (nomor, nama)
+    antrian.append((nomor_antrian, nama))
+    print(f"Antrian {nomor_antrian} - {nama} berhasil ditambahkan!")
+
+    nomor_antrian += 1
+    if nomor_antrian > 50:
+        nomor_antrian = 1
+
+def lihat_antrian():
+    if not antrian:
+        print("Antrian kosong.")
+    else:
+        print("\nDaftar Antrian:")
+        for nomor, nama in antrian:
+            print(f"Antrian {nomor} - {nama}")
+
+def proses_antrian():
+    if not antrian:
+        print("Tidak ada antrian untuk diproses.")
+    else:
+        nomor, nama = antrian.pop(0)
+        print(f"Memproses Antrian {nomor} - {nama}")
+
+def hapus_antrian_tertentu():
+    lihat_antrian()
+    if antrian:
+        try:
+            nomor_hapus = int(input("Masukkan nomor antrian yang ingin dihapus: "))
+            for item in antrian:
+                if item[0] == nomor_hapus:
+                    antrian.remove(item)
+                    print(f"Antrian {nomor_hapus} berhasil dihapus.")
+                    return
+            print("Nomor antrian tidak ditemukan.")
+        except ValueError:
+            print("Input harus angka.")
+
+def kosongkan_antrian():
+    antrian.clear()
+    print("Semua antrian telah dikosongkan.")
+
+def menu():
+    print("\n===== MANAJEMEN ANTRIAN =====")
+    print("1. Tambah Antrian")
+    print("2. Lihat Antrian")
+    print("3. Proses Antrian (Ambil Giliran)")
+    print("4. Hapus Antrian Tertentu")
+    print("5. Kosongkan Semua Antrian")
+    print("6. Keluar")
+    print("==============================")
+
+
+while True:
+    menu()
+    pilihan = input("Pilih menu (1-6): ")
+    if pilihan == "1":
+        tambah_antrian()
+    elif pilihan == "2":
+        lihat_antrian()
+    elif pilihan == "3":
+        proses_antrian()
+    elif pilihan == "4":
+        hapus_antrian_tertentu()
+    elif pilihan == "5":
+        kosongkan_antrian()
+    elif pilihan == "6":
+        print("Terima kasih! Program selesai.")
+        break
+    else:
+        print("Pilihan tidak valid. Coba lagi.")
